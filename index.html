@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PKUNG 🌟 Durian Pillow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #FFF8EE;
+      --yellow: #FFD93D;
+      --yellow-light: #FFF0A0;
+      --green: #6BCB77;
+      --green-dark: #4CAF57;
+      --brown: #C68B3A;
+      --text: #4A3728;
+      --pink: #FFB7C5;
+      --shadow: rgba(74,55,40,0.15);
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ========== LOADING PAGE ========== */
+    #loading-page {
+      position: fixed; inset: 0;
+      background: linear-gradient(135deg, #FFFDE7 0%, #FFF3CD 50%, #FFECB3 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    #loading-page.fade-out {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    .loading-deco {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.15;
+    }
+    .deco1 { width: 300px; height: 300px; background: var(--yellow); top: -80px; right: -80px; }
+    .deco2 { width: 200px; height: 200px; background: var(--green); bottom: -50px; left: -50px; }
+    .deco3 { width: 120px; height: 120px; background: var(--pink); bottom: 80px; right: 60px; }
+
+    .loading-durian-emoji {
+      font-size: 72px;
+      animation: bounce-slow 2s ease-in-out infinite;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.1));
+    }
+
+    @keyframes bounce-slow {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+
+    .loading-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(52px, 12vw, 96px);
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: 0.15em;
+      position: relative;
+    }
+
+    .loading-title::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 4px;
+      background: var(--yellow);
+      border-radius: 99px;
+    }
+
+    .loading-subtitle {
+      font-family: 'Prompt', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text);
+      opacity: 0.5;
+      margin-top: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .dots-container {
+      display: flex;
+      gap: 10px;
+      margin-top: 40px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      animation: dot-bounce 1.2s ease-in-out infinite;
+    }
+
+    .dot:nth-child(1) { background: var(--yellow); animation-delay: 0s; }
+    .dot:nth-child(2) { background: var(--green); animation-delay: 0.2s; }
+    .dot:nth-child(3) { background: var(--pink); animation-delay: 0.4s; }
+    .dot:nth-child(4) { background: var(--brown); animation-delay: 0.6s; }
+    .dot:nth-child(5) { background: var(--yellow); animation-delay: 0.8s; }
+
+    @keyframes dot-bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1.3); opacity: 1; }
+    }
+
+    /* ========== MAIN PAGE ========== */
+    #main-page {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      position: relative;
+      background: linear-gradient(160deg, #FFFDE7 0%, #F0FFF4 50%, #FFF8EE 100%);
+    }
+
+    #main-page.show {
+      display: flex;
+    }
+
+    /* Background decoration */
+    .bg-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob1 { width: 400px; height: 400px; background: var(--yellow); top: -100px; right: -100px; }
+    .blob2 { width: 300px; height: 300px; background: var(--green); bottom: -80px; left: -80px; }
+    .blob3 { width: 200px; height: 200px; background: var(--pink); top: 50%; left: 60%; }
+
+    .page-header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .page-header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.05em;
+    }
+
+    .page-header p {
+      font-family: 'Prompt', sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      opacity: 0.45;
+      margin-top: 4px;
+    }
+
+    /* ========== DURIAN PILLOW ========== */
+    .durian-scene {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .pillow-wrapper {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pillow-wrapper:active .durian-pillow-svg {
+      transform: scale(0.93);
+    }
+
+    .durian-pillow-svg {
+      width: clamp(200px, 45vw, 280px);
+      height: auto;
+      animation: float 3.5s ease-in-out infinite;
+      transition: transform 0.15s ease;
+      filter: drop-shadow(0 20px 40px rgba(74,55,40,0.18));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      25% { transform: translateY(-18px) rotate(1deg); }
+      50% { transform: translateY(-10px) rotate(-1deg); }
+      75% { transform: translateY(-20px) rotate(2deg); }
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 18px;
+      animation: sparkle-anim 2.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .sparkle:nth-child(1) { top: 5%; left: 5%; animation-delay: 0s; }
+    .sparkle:nth-child(2) { top: 10%; right: 5%; animation-delay: 0.6s; font-size: 14px; }
+    .sparkle:nth-child(3) { bottom: 20%; left: -5%; animation-delay: 1.2s; font-size: 22px; }
+    .sparkle:nth-child(4) { bottom: 10%; right: 0%; animation-delay: 0.4s; font-size: 16px; }
+
+    @keyframes sparkle-anim {
+      0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(20deg); }
+    }
+
+    .pillow-name {
+      margin-top: 16px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      opacity: 0.6;
+      letter-spacing: 0.08em;
+      font-family: 'Prompt', sans-serif;
+    }
+
+    /* ========== BUTTONS ========== */
+    .buttons-section {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .sound-btn {
+      width: 100%;
+      padding: 16px 28px;
+      border: none;
+      border-radius: 20px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 20px var(--shadow);
+      letter-spacing: 0.03em;
+    }
+
+    .sound-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.2);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+
+    .sound-btn:hover::before { transform: translateX(0); }
+
+    .sound-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 14px 32px var(--shadow);
+    }
+
+    .sound-btn:active {
+      transform: translateY(0) scale(0.97);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .sound-btn.playing {
+      animation: btn-pulse 0.8s ease-in-out infinite;
+    }
+
+    @keyframes btn-pulse {
+      0%, 100% { box-shadow: 0 6px 20px var(--shadow); }
+      50% { box-shadow: 0 6px 30px rgba(74,55,40,0.3); }
+    }
+
+    .btn-normal {
+      background: linear-gradient(135deg, #FFD93D, #FFBA00);
+      color: #4A3728;
+    }
+
+    .btn-alarm {
+      background: linear-gradient(135deg, #FF8FAB, #FF6B8A);
+      color: #fff;
+    }
+
+    .btn-tension {
+      background: linear-gradient(135deg, #6BCB77, #45A855);
+      color: #fff;
+    }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-icon {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .btn-label { font-size: 15px; font-weight: 800; }
+    .btn-sub {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.65;
+      font-family: 'Prompt', sans-serif;
+      margin-top: 2px;
+    }
+
+    .btn-status {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    .btn-status.active {
+      background: rgba(255,255,255,0.55);
+      animation: spin-indicator 1.5s linear infinite;
+    }
+
+    @keyframes spin-indicator {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Wave equalizer when playing */
+    .eq-bars {
+      display: none;
+      gap: 3px;
+      align-items: flex-end;
+      height: 20px;
+    }
+
+    .eq-bars.active { display: flex; }
+
+    .eq-bar {
+      width: 4px;
+      background: currentColor;
+      border-radius: 2px;
+      opacity: 0.8;
+      animation: eq-bounce 0.6s ease-in-out infinite alternate;
+    }
+
+    .eq-bar:nth-child(1) { height: 8px; animation-delay: 0s; }
+    .eq-bar:nth-child(2) { height: 16px; animation-delay: 0.1s; }
+    .eq-bar:nth-child(3) { height: 12px; animation-delay: 0.2s; }
+    .eq-bar:nth-child(4) { height: 18px; animation-delay: 0.15s; }
+
+    @keyframes eq-bounce {
+      from { transform: scaleY(0.4); }
+      to { transform: scaleY(1); }
+    }
+
+    /* Footer note */
+    .footer-note {
+      position: relative;
+      z-index: 1;
+      margin-top: 24px;
+      font-size: 11px;
+      color: var(--text);
+      opacity: 0.3;
+      font-family: 'Prompt', sans-serif;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== LOADING PAGE ===== -->
+<div id="loading-page">
+  <div class="loading-deco deco1"></div>
+  <div class="loading-deco deco2"></div>
+  <div class="loading-deco deco3"></div>
+
+  <div class="loading-durian-emoji">🌵</div>
+  <div class="loading-title">PKUNG</div>
+  <div class="loading-subtitle">หมอนทุเรียนน่ารัก ✨</div>
+
+  <div class="dots-container">
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+</div>
+
+<!-- ===== MAIN PAGE ===== -->
+<div id="main-page">
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+
+  <div class="page-header">
+    <h1>PKUNG 🌟</h1>
+    <p>กดปุ่มเพื่อเปิดเสียง</p>
+  </div>
+
+  <div class="durian-scene">
+    <div class="pillow-wrapper" id="pillow" onclick="bouncePillow()">
+      <span class="sparkle">✨</span>
+      <span class="sparkle">💛</span>
+      <span class="sparkle">⭐</span>
+      <span class="sparkle">🌟</span>
+
+      <!-- Durian Pillow SVG -->
+      <svg class="durian-pillow-svg" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+        <!-- Pillow body -->
+        <ellipse cx="140" cy="155" rx="118" ry="88" fill="#FFD93D"/>
+        <!-- Pillow shading -->
+        <ellipse cx="140" cy="155" rx="118" ry="88" fill="url(#pillow-grad)" opacity="0.4"/>
+        <!-- Pillow seam/border -->
+        <ellipse cx="140" cy="155" rx="105" ry="77" fill="none" stroke="#C68B3A" stroke-width="3" stroke-dasharray="6,5" opacity="0.4"/>
+
+        <!-- Durian spikes on top -->
+        <g fill="#6BCB77" stroke="#4CAF57" stroke-width="1.5">
+          <!-- Spike 1 -->
+          <polygon points="90,85 100,60 110,85" rx="2"/>
+          <polygon points="108,80 118,52 128,80" rx="2"/>
+          <polygon points="126,76 138,44 150,76"/>
+          <polygon points="144,80 156,52 166,80"/>
+          <polygon points="162,85 172,60 182,85"/>
+          <!-- Second row smaller -->
+          <polygon points="76,100 84,80 92,100" opacity="0.8"/>
+          <polygon points="185,100 193,80 201,100" opacity="0.8"/>
+          <!-- Little center -->
+          <polygon points="130,68 140,48 150,68" opacity="0.9"/>
+        </g>
+
+        <!-- Pillow surface texture lines -->
+        <ellipse cx="140" cy="155" rx="118" ry="88" fill="none" stroke="#FFBA00" stroke-width="1" opacity="0.3"/>
+
+        <!-- Cute face -->
+        <!-- Eyes -->
+        <ellipse cx="115" cy="150" rx="10" ry="11" fill="#4A3728"/>
+        <ellipse cx="165" cy="150" rx="10" ry="11" fill="#4A3728"/>
+        <!-- Eye shine -->
+        <circle cx="119" cy="145" r="4" fill="white"/>
+        <circle cx="169" cy="145" r="4" fill="white"/>
+        <circle cx="121" cy="143" r="2" fill="white" opacity="0.6"/>
+        <circle cx="171" cy="143" r="2" fill="white" opacity="0.6"/>
+
+        <!-- Blush -->
+        <ellipse cx="97" cy="165" rx="14" ry="9" fill="#FFB7C5" opacity="0.6"/>
+        <ellipse cx="183" cy="165" rx="14" ry="9" fill="#FFB7C5" opacity="0.6"/>
+
+        <!-- Smile -->
+        <path d="M118 172 Q140 192 162 172" stroke="#4A3728" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+        <!-- Tiny dot nose -->
+        <circle cx="140" cy="162" r="3" fill="#4A3728" opacity="0.5"/>
+
+        <!-- Gradient overlay for depth -->
+        <defs>
+          <radialGradient id="pillow-grad" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="white" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#C68B3A" stop-opacity="0.3"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="pillow-name">หมอนทุเรียน 🌵</div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="buttons-section">
+
+    <!-- Button 1: Normal Sound -->
+    <button class="sound-btn btn-normal" onclick="playSound('normal', this)">
+      <div class="btn-left">
+        <span class="btn-icon">🎵</span>
+        <div>
+          <div class="btn-label">เสียงปกติ</div>
+          <div class="btn-sub">Normal Sound</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="eq-bars" style="color:#4A3728">
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+        </div>
+        <div class="btn-status">▶</div>
+      </div>
+    </button>
+
+    <!-- Button 2: Alarm Sound -->
+    <button class="sound-btn btn-alarm" onclick="playSound('alarm', this)">
+      <div class="btn-left">
+        <span class="btn-icon">⏰</span>
+        <div>
+          <div class="btn-label">เสียงปลุก</div>
+          <div class="btn-sub">Alarm Sound</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="eq-bars" style="color:white">
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+        </div>
+        <div class="btn-status">▶</div>
+      </div>
+    </button>
+
+    <!-- Button 3: Tension Sound -->
+    <button class="sound-btn btn-tension" onclick="playSound('tension', this)">
+      <div class="btn-left">
+        <span class="btn-icon">🎧</span>
+        <div>
+          <div class="btn-label">เสียงใต้ตึงๆ</div>
+          <div class="btn-sub">Bass Sound</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="eq-bars" style="color:white">
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+        </div>
+        <div class="btn-status">▶</div>
+      </div>
+    </button>
+
+  </div>
+
+  <div class="footer-note">PKUNG Durian Pillow 🌟 คลิกที่หมอนเพื่อให้มันกระโดด!</div>
+</div>
+
+<script>
+  // ====================================================
+  // 🎵 แทรกไฟล์เสียงของคุณที่นี่ !
+  // วางที่อยู่ไฟล์เสียง (.mp3, .wav, .ogg) แทน null
+  // ตัวอย่าง: 'sounds/normal.mp3' หรือ 'https://example.com/sound.mp3'
+  // ====================================================
+  const SOUNDS = {
+    normal:  'เบียว.mp3',   // <-- วางไฟล์เสียงปกติที่นี่  เช่น 'normal.mp3'
+    alarm:   null,   // <-- วางไฟล์เสียงปลุกที่นี่   เช่น 'alarm.mp3'
+    tension: null,   // <-- วางไฟล์เสียงใต้ตึงที่นี่  เช่น 'bass.mp3'
+  };
+  // ====================================================
+
+  const audioObjects = { normal: null, alarm: null, tension: null };
+  let currentPlaying = null;
+  let currentBtn = null;
+
+  // Initialize audio
+  Object.keys(SOUNDS).forEach(key => {
+    if (SOUNDS[key]) {
+      audioObjects[key] = new Audio(SOUNDS[key]);
+      audioObjects[key].loop = true;
+    }
+  });
+
+  function playSound(type, btn) {
+    const audio = audioObjects[type];
+    const statusEl = btn.querySelector('.btn-status');
+    const eqEl = btn.querySelector('.eq-bars');
+
+    // If same button playing → stop
+    if (currentPlaying === type) {
+      stopCurrent();
+      return;
+    }
+
+    // Stop any currently playing
+    stopCurrent();
+
+    // Play new
+    if (audio) {
+      audio.currentTime = 0;
+      audio.play().catch(e => console.log('Audio play error:', e));
+    } else {
+      // Demo visual even without file
+      console.log(`🔊 เสียง "${type}" - ยังไม่ได้ใส่ไฟล์เสียง`);
+    }
+
+    currentPlaying = type;
+    currentBtn = btn;
+    btn.classList.add('playing');
+    statusEl.textContent = '⏸';
+    statusEl.classList.add('active');
+    eqEl.classList.add('active');
+  }
+
+  function stopCurrent() {
+    if (currentBtn) {
+      const prevStatus = currentBtn.querySelector('.btn-status');
+      const prevEq = currentBtn.querySelector('.eq-bars');
+      currentBtn.classList.remove('playing');
+      prevStatus.textContent = '▶';
+      prevStatus.classList.remove('active');
+      prevEq.classList.remove('active');
+    }
+    if (currentPlaying && audioObjects[currentPlaying]) {
+      audioObjects[currentPlaying].pause();
+    }
+    currentPlaying = null;
+    currentBtn = null;
+  }
+
+  // Pillow bounce on click
+  function bouncePillow() {
+    const svg = document.querySelector('.durian-pillow-svg');
+    svg.style.animation = 'none';
+    svg.style.transform = 'scale(1.15) rotate(10deg)';
+    setTimeout(() => {
+      svg.style.transform = '';
+      svg.style.animation = 'float 3.5s ease-in-out infinite';
+    }, 300);
+  }
+
+  // ====== LOADING → MAIN transition ======
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const loadingPage = document.getElementById('loading-page');
+      const mainPage = document.getElementById('main-page');
+
+      loadingPage.classList.add('fade-out');
+
+      setTimeout(() => {
+        loadingPage.style.display = 'none';
+        mainPage.classList.add('show');
+      }, 800);
+
+    }, 5000); // 5 seconds loading
+  });
+</script>
+</body>
+</html>
